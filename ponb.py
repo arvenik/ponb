@@ -18,6 +18,26 @@ QWEN_MODEL = r"C:\Users\User\AceFoxAI\models\Qwen2.5-3B-Instruct-Q4_K_M.gguf"
 APP_SCRIPT = os.path.join(HERE, "ponb_app.py")
 
 MODELS_DIR = os.path.join(HERE, "models")
+
+
+def _find_llama():
+    cands = [
+        os.environ.get("PONB_LLAMA_SERVER"),
+        os.path.join(HERE, "llama", "llama-server.exe"),
+        r"C:\Users\User\AceFoxAI\llama\llama-server.exe",
+        os.path.join(os.environ.get("LOCALAPPDATA") or "", "AceFoxAI", "llama", "llama-server.exe"),
+        os.path.join(os.path.expanduser("~"), "AceFoxAI", "llama", "llama-server.exe"),
+    ]
+    for c in cands:
+        if c and os.path.exists(c):
+            return c
+    return os.path.join(HERE, "llama", "llama-server.exe")
+
+
+LLAMA_SERVER = _find_llama()
+if not os.path.exists(QWEN_MODEL):
+    QWEN_MODEL = os.path.join(MODELS_DIR, "Qwen2.5-3B-Instruct-Q4_K_M.gguf")
+
 ACTIVE_MODEL_FILE = os.path.join(HERE, "active_model.json")
 MODEL_REGISTRY = {
     "qwen3-4b": {
